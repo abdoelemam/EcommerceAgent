@@ -156,6 +156,8 @@ userschema
     return this.fname + " " + this.lname;
   });
 
+userschema.index({ role: 1, createdAt: -1 });
+
 // ======== Model ========
 const userModel: Model<IUser> =
   mongoose.models.User || mongoose.model<IUser>("User", userschema);

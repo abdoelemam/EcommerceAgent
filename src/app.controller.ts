@@ -13,6 +13,7 @@ import orderRouter from "./modules/orders/order.controller.js";
 import wishlistRouter from "./modules/wishlist/wishlist.controller.js";
 import couponRouter from "./modules/coupons/coupon.controller.js";
 import reviewRouter from "./modules/reviews/review.controller.js";
+import integrationRouter from "./modules/integration/integration.controller.js";
 import AppError from "./utils/AppError.js";
 
 config({ path: path.resolve("./config/.env") });
@@ -21,8 +22,11 @@ const app: express.Application = express();
 const port: string | number = process.env.PORT || 5000;
 
 const bootstrap = async () => {
-    app.use(express.json());
     app.use(cors());
+    // Isolated, versioned, read-only integration API. Mounted before the
+    // global JSON parser so its own structured error handling handles bad input.
+    app.use("/integration/v1", integrationRouter);
+    app.use(express.json());
     // app.use(helmet());
 
     await connectDB();

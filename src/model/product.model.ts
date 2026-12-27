@@ -130,6 +130,10 @@ productSchema.pre('validate', function() {
     }
 });
 
+productSchema.index({ createdAt: -1 });
+productSchema.index({ categoryId: 1, brandId: 1, createdAt: -1 });
+productSchema.index({ "variants.stock": 1 });
+
 const productModel: Model<IProduct> =
   mongoose.models.Product || mongoose.model<IProduct>("Product", productSchema);
 

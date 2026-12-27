@@ -108,6 +108,11 @@ const orderSchema = new Schema<IOrder>(
   }
 );
 
+orderSchema.index({ createdAt: -1 });
+orderSchema.index({ status: 1, createdAt: -1 });
+orderSchema.index({ isPaid: 1, createdAt: -1 });
+orderSchema.index({ paymentMethod: 1, createdAt: -1 });
+
 const orderModel: Model<IOrder> =
   mongoose.models.Order || mongoose.model<IOrder>("Order", orderSchema);
 
